@@ -1,0 +1,9 @@
+.toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.busca { width: 200px; }
+.select-mes, .select-ano { width: 90px; }
+.filtros button { margin-right: 4px; }
+.filtros button.ativo { background: #e0e4ef; font-weight: 600; }
+.spacer { flex: 1; }
+.vendedor { color: #2e7d32; font-size: 0.85rem; }
+.lucro { color: #2e7d32; font-size: 0.85rem; }
+table { width: 100%; }

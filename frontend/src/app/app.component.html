@@ -1,0 +1,15 @@
+@if (showNavbar) {
+  <nav class="navbar">
+    <span class="brand">OmniStock</span>
+    <a routerLink="/home">Inicio</a>
+    <a routerLink="/minha-loja">Minha loja</a>
+    <a routerLink="/resultados">Resultados</a>
+    <span class="spacer"></span>
+    @if (isAdmin()) {
+      <a>Instalar</a>
+      <a routerLink="/opcoes">Opções</a>
+    }
+    <a (click)="sair()" style="cursor:pointer">Sair</a>
+  </nav>
+}
+<router-outlet></router-outlet>

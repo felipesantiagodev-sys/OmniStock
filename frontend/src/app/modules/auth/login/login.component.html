@@ -1,0 +1,21 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <form [formGroup]="form" (ngSubmit)="entrar()">
+      <div class="field">
+        <label>Login</label>
+        <input formControlName="login" type="text" />
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <input formControlName="senha" type="password" />
+      </div>
+      @if (erro) {
+        <div class="erro">{{ erro }}</div>
+      }
+      <button mat-raised-button type="submit" [disabled]="carregando">
+        {{ carregando ? 'Entrando...' : 'Entrar' }}
+      </button>
+      <a class="esqueci">Esqueci a senha</a>
+    </form>
+  </div>
+</div>

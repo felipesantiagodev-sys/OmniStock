@@ -1,0 +1,10 @@
+<div class="home-wrapper">
+  <div class="modulos-grid">
+    @for (m of modulosVisiveis; track m.rota) {
+      <div class="modulo-card" (click)="navegar(m.rota)">
+        <mat-icon>{{ m.icon }}</mat-icon>
+        <span>{{ m.label }}</span>
+      </div>
+    }
+  </div>
+</div>

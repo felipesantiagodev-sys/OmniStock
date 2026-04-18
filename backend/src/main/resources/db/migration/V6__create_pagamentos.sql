@@ -1,0 +1,7 @@
+CREATE TABLE pagamentos (
+    id BIGSERIAL PRIMARY KEY,
+    venda_id BIGINT NOT NULL REFERENCES vendas(id),
+    tipo VARCHAR(20) NOT NULL CHECK (tipo IN ('PIX','DINHEIRO','CREDITO','DEBITO')),
+    valor NUMERIC(10,2) NOT NULL,
+    parcelas INTEGER NOT NULL DEFAULT 1
+);

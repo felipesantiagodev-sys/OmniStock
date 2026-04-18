@@ -1,0 +1,37 @@
+<div class="page-content">
+  <div class="toolbar">
+    <h2>Financeiro</h2>
+    <mat-form-field appearance="outline" style="width:90px;margin-left:16px">
+      <mat-label>Mês</mat-label>
+      <mat-select [(ngModel)]="mes" (ngModelChange)="carregar()">
+        @for (m of meses; track m) { <mat-option [value]="m">{{ m }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" style="width:100px;margin-left:8px">
+      <mat-label>Ano</mat-label>
+      <mat-select [(ngModel)]="ano" (ngModelChange)="carregar()">
+        @for (a of anos; track a) { <mat-option [value]="a">{{ a }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+  </div>
+  @if (resumo) {
+    <div class="cards">
+      <mat-card>
+        <mat-card-header><mat-card-title>Faturamento</mat-card-title></mat-card-header>
+        <mat-card-content>R$ {{ resumo.totalFaturado | number:'1.2-2' }}</mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-header><mat-card-title>Lucro Bruto</mat-card-title></mat-card-header>
+        <mat-card-content>R$ {{ resumo.totalLucro | number:'1.2-2' }}</mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-header><mat-card-title>Total de Vendas</mat-card-title></mat-card-header>
+        <mat-card-content>{{ resumo.totalVendas }}</mat-card-content>
+      </mat-card>
+      <mat-card>
+        <mat-card-header><mat-card-title>Ticket Médio</mat-card-title></mat-card-header>
+        <mat-card-content>R$ {{ resumo.ticketMedio | number:'1.2-2' }}</mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>
