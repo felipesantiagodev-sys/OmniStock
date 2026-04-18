@@ -1,0 +1,25 @@
+<div class="page-content">
+  <h2 style="margin-bottom:24px">Editar Loja</h2>
+  <form [formGroup]="form" class="form-stack">
+    <mat-form-field appearance="outline">
+      <mat-label>Nome da Loja *</mat-label>
+      <input matInput formControlName="nome" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>CNPJ</mat-label>
+      <input matInput formControlName="cnpj" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Endereço</mat-label>
+      <input matInput formControlName="endereco" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Telefone</mat-label>
+      <input matInput formControlName="telefone" />
+    </mat-form-field>
+    @if (salvo) {
+      <div class="ok">Loja salva com sucesso!</div>
+    }
+    <button mat-raised-button color="primary" (click)="salvar()">Salvar</button>
+  </form>
+</div>
