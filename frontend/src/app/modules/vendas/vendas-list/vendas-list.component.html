@@ -1,0 +1,65 @@
+<div class="page-content">
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="busca">
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [(ngModel)]="busca" placeholder="Busca" />
+    </mat-form-field>
+
+    <div class="filtros">
+      <button mat-stroked-button [class.ativo]="filtroAtivo==='RECENTES'" (click)="setFiltro('RECENTES')">Recentes</button>
+      <button mat-stroked-button [class.ativo]="filtroAtivo==='EM_ABERTO'" (click)="setFiltro('EM_ABERTO')">Em Aberto</button>
+      <button mat-stroked-button [class.ativo]="filtroAtivo==='CANCELADAS'" (click)="setFiltro('CANCELADAS')">Canceladas</button>
+    </div>
+
+    <span class="spacer"></span>
+
+    <mat-form-field appearance="outline" class="select-mes">
+      <mat-label>Mês</mat-label>
+      <mat-select [(ngModel)]="mes" (ngModelChange)="carregar()">
+        @for (m of meses; track m) {
+          <mat-option [value]="m">{{ m }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="select-ano">
+      <mat-label>Ano</mat-label>
+      <mat-select [(ngModel)]="ano" (ngModelChange)="carregar()">
+        @for (a of anos; track a) {
+          <mat-option [value]="a">{{ a }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <table mat-table [dataSource]="vendasFiltradas" class="mat-elevation-z2">
+    <ng-container matColumnDef="data">
+      <th mat-header-cell *matHeaderCellDef>Data / Vendedor</th>
+      <td mat-cell *matCellDef="let v">
+        <div>{{ v.data | date:'dd/MM/yyyy HH:mm' }}</div>
+        <div class="vendedor">{{ v.vendedorLogin }}</div>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="numero">
+      <th mat-header-cell *matHeaderCellDef>Número</th>
+      <td mat-cell *matCellDef="let v">{{ v.id }}</td>
+    </ng-container>
+    <ng-container matColumnDef="cliente">
+      <th mat-header-cell *matHeaderCellDef>Cliente</th>
+      <td mat-cell *matCellDef="let v">{{ v.clienteNome }}</td>
+    </ng-container>
+    <ng-container matColumnDef="pagamento">
+      <th mat-header-cell *matHeaderCellDef>Pagamento</th>
+      <td mat-cell *matCellDef="let v">—</td>
+    </ng-container>
+    <ng-container matColumnDef="faturado">
+      <th mat-header-cell *matHeaderCellDef>Faturado / Lucro</th>
+      <td mat-cell *matCellDef="let v">
+        <div>R$ {{ v.total | number:'1.2-2' }}</div>
+        <div class="lucro">R$ {{ v.lucroBruto | number:'1.2-2' }}</div>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+    <tr mat-row *matRowDef="let row; columns: colunas;"></tr>
+  </table>
+</div>
