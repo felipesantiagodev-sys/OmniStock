@@ -1,0 +1,36 @@
+<div class="page-content">
+  <div class="toolbar">
+    <h2>Clientes</h2>
+    <span class="spacer"></span>
+    <button mat-raised-button color="primary" (click)="abrirForm()">
+      <mat-icon>add</mat-icon> Novo Cliente
+    </button>
+  </div>
+  <table mat-table [dataSource]="clientes" class="mat-elevation-z2">
+    <ng-container matColumnDef="nome">
+      <th mat-header-cell *matHeaderCellDef>Nome</th>
+      <td mat-cell *matCellDef="let c">{{ c.nome }}</td>
+    </ng-container>
+    <ng-container matColumnDef="cpf">
+      <th mat-header-cell *matHeaderCellDef>CPF</th>
+      <td mat-cell *matCellDef="let c">{{ c.cpf }}</td>
+    </ng-container>
+    <ng-container matColumnDef="telefone">
+      <th mat-header-cell *matHeaderCellDef>Telefone</th>
+      <td mat-cell *matCellDef="let c">{{ c.telefone }}</td>
+    </ng-container>
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let c">{{ c.email }}</td>
+    </ng-container>
+    <ng-container matColumnDef="acoes">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let c">
+        <button mat-icon-button (click)="abrirForm(c)"><mat-icon>edit</mat-icon></button>
+        <button mat-icon-button color="warn" (click)="deletar(c.id!)"><mat-icon>delete</mat-icon></button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+    <tr mat-row *matRowDef="let row; columns: colunas;"></tr>
+  </table>
+</div>
