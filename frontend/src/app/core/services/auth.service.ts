@@ -12,7 +12,7 @@ interface LoginResponse {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly API = 'http://localhost:8080/auth';
+  private readonly API = 'http://localhost:8081/auth';
   private http = inject(HttpClient);
   private router = inject(Router);
 

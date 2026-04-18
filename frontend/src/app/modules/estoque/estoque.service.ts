@@ -12,7 +12,7 @@ export interface MovimentoEstoque {
 
 @Injectable({ providedIn: 'root' })
 export class EstoqueService {
-  private url = 'http://localhost:8080/api/estoque';
+  private url = 'http://localhost:8081/api/estoque';
   private http = inject(HttpClient);
   listarMovimentos(): Observable<MovimentoEstoque[]> {
     return this.http.get<MovimentoEstoque[]>(`${this.url}/movimentos`);

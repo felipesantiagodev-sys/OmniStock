@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export abstract class ApiBaseService<T> {
-  protected readonly baseUrl = 'http://localhost:8080/api';
+  protected readonly baseUrl = 'http://localhost:8081/api';
   protected http = inject(HttpClient);
 
   constructor(protected path: string) {}

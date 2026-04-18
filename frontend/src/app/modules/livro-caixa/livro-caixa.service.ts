@@ -12,7 +12,7 @@ export interface MovimentoCaixa {
 
 @Injectable({ providedIn: 'root' })
 export class LivroCaixaService {
-  private url = 'http://localhost:8080/api/livro-caixa';
+  private url = 'http://localhost:8081/api/livro-caixa';
   private http = inject(HttpClient);
   extrato(): Observable<MovimentoCaixa[]> { return this.http.get<MovimentoCaixa[]>(this.url); }
 }

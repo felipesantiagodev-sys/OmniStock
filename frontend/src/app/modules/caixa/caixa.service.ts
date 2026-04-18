@@ -13,7 +13,7 @@ export interface Caixa {
 
 @Injectable({ providedIn: 'root' })
 export class CaixaService {
-  private readonly url = 'http://localhost:8080/api/caixa';
+  private readonly url = 'http://localhost:8081/api/caixa';
   private http = inject(HttpClient);
 
   listar(): Observable<Caixa[]> { return this.http.get<Caixa[]>(this.url); }

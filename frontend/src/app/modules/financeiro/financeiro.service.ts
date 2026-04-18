@@ -11,7 +11,7 @@ export interface FinanceiroResumo {
 
 @Injectable({ providedIn: 'root' })
 export class FinanceiroService {
-  private url = 'http://localhost:8080/api/financeiro';
+  private url = 'http://localhost:8081/api/financeiro';
   private http = inject(HttpClient);
   resumo(mes: number, ano: number): Observable<FinanceiroResumo> {
     return this.http.get<FinanceiroResumo>(`${this.url}/resumo?mes=${mes}&ano=${ano}`);
