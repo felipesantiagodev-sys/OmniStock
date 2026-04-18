@@ -4,6 +4,7 @@ import com.projeto.omnistock.dto.MovimentoEstoqueDTO;
 import com.projeto.omnistock.model.*;
 import com.projeto.omnistock.repository.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -26,6 +27,7 @@ public class EstoqueService {
             .toList();
     }
 
+    @Transactional
     public MovimentoEstoqueDTO registrarEntrada(MovimentoEstoqueDTO dto) {
         var produto = produtoRepository.findById(dto.produtoId())
             .orElseThrow(() -> new RuntimeException("Produto não encontrado: " + dto.produtoId()));

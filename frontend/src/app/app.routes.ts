@@ -53,7 +53,12 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         loadComponent: () => import('./modules/loja/loja-form/loja-form.component').then(m => m.LojaFormComponent)
       },
+      {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full'
+      }
     ]
   },
-  { path: '', redirectTo: 'login', pathMatch: 'full' }
+  { path: '**', redirectTo: 'login' }
 ];
